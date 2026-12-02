@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Clock 0.0.D1 design</title>
+<style>
+  :root{
+    --accent:#5B21B6; --accent-soft:#EDE9FE; --accent-ink:#3B1680;
+    --ink:#1B1B1F; --mute:#5F6068; --line:#D5D6DC; --paper:#FFFFFF; --page:#F3F3F6;
+    --band:#E9EEF9; --band-ink:#123472; --hot:#993C1D; --good-bg:#E1F5EE; --good:#0F6E56;
+    --warn:#8A6D00; --clear:#FFF4D6; --clear-line:#C99A1A;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:22px 28px 6px}
+  h1{margin:0;font-size:22px}
+  header p{margin:6px 0 0;color:var(--mute);max-width:880px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 28px 0;color:var(--mute);font-size:13px}
+  .legend b{color:var(--ink)}
+  .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1px solid #0002}
+  .frames{display:flex;flex-wrap:wrap;gap:30px 26px;padding:22px 28px 34px;align-items:flex-start}
+  figure{margin:0;width:312px}
+  figcaption{margin-top:10px;font-size:13px;color:var(--mute)}
+  figcaption b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+  .phone{width:312px;height:660px;border:6px solid #23232A;border-radius:30px;background:var(--paper);position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .status{height:22px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:11px;color:var(--mute)}
+  .bar{height:46px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:var(--accent);color:#fff;font-weight:600;font-size:16px}
+  .bar .ic{font-size:17px;opacity:.95}
+  .body{flex:1;overflow:hidden;padding:10px 12px;font-size:12.5px}
+  .chips{display:flex;gap:7px;margin-bottom:8px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;white-space:nowrap}
+  .ghead{background:var(--band);color:var(--band-ink);font-weight:700;border-radius:9px;padding:5px 10px;margin:5px 0 4px}
+  .ghead.l1{margin-left:14px;font-weight:600;background:#E9EEF9A0}
+  .card{border:1px solid var(--line);border-radius:14px;padding:9px 8px;margin:5px 0}
+  .card.in{margin-left:8px}
+  .row{display:flex;align-items:center;gap:6px}
+  .row>span{white-space:nowrap}
+  .card>.row:only-child{font-size:11.5px;gap:5px}
+  .sp{flex:1}
+  .seg{white-space:nowrap;font-size:10.5px}
+  .name{font-weight:700}
+  .temp{color:var(--hot);font-weight:700}
+  .t{color:var(--accent);font-weight:600}
+  .big{font-size:24px;font-weight:700;color:var(--accent);line-height:1.1}
+  .sub{color:var(--mute);font-size:11.5px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin:6px 0}
+  .grid span{display:block;color:var(--mute);font-size:11px}
+  .grid b{font-weight:600}
+  .pill{display:inline-block;background:var(--good-bg);color:var(--good);border-radius:999px;padding:0 8px;font-weight:600}
+  table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px;text-align:center}
+  th{background:var(--band);color:var(--band-ink);font-weight:600;padding:4px 2px}
+  td{padding:4px 2px;border-top:1px solid var(--line)}
+  tr.z td{background:#0000000A}
+  .btn{display:block;text-align:center;border:1px solid var(--line);border-radius:999px;padding:8px;margin-top:8px;font-weight:600}
+  .btn.fill{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .count{text-align:center;color:var(--mute);font-size:11.5px;margin-top:4px}
+  .scrim{position:absolute;inset:0;background:#0007}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:18px 18px 0 0;display:flex;flex-direction:column}
+  .sheet .in2{padding:12px 14px 10px}
+  .grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 8px}
+  .field{border:1px solid var(--accent);border-radius:9px;padding:8px 10px;color:var(--ink)}
+  .res{border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin-top:6px}
+  .res.dup{color:var(--mute)}
+  .two{display:flex;gap:10px;margin-top:10px}
+  .two .btn{flex:1;margin:0;height:38px;line-height:20px}
+  .clearance{flex:none;background:repeating-linear-gradient(135deg,var(--clear),var(--clear) 8px,#FFFBEC 8px,#FFFBEC 16px);border-top:1px dashed var(--clear-line);color:var(--warn);font-size:11.5px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12px}
+  .acc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;display:flex;justify-content:space-between;font-weight:600}
+  .acc small{font-weight:400;color:var(--mute)}
+  .acc.open{display:block}
+  .acc.open .hd{display:flex;justify-content:space-between}
+  .acc.open .cnt{font-weight:400;margin-top:8px;font-size:12px}
+  .about{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:8px}
+  .about .strip{height:26px;background:var(--accent-soft);color:var(--accent-ink);font-weight:600;font-size:12px;display:flex;align-items:center;padding:0 10px}
+  .about .pad{padding:8px 10px}
+  .av{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex:none}
+  .soc{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--accent)}
+  .kchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .kchips span{border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:11px}
+  .kchips .on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .foot{text-align:center;color:var(--mute);font-size:11.5px;margin-top:8px;line-height:1.35}
+  .empty{border:1px solid var(--line);border-radius:14px;padding:20px 16px;text-align:center;margin-top:16px}
+  .note{margin:0 28px 30px;padding:12px 16px;background:var(--paper);border:1px solid var(--line);border-radius:12px;max-width:1300px}
+  .note h2{margin:0 0 6px;font-size:15px}
+  .note ol{margin:0;padding-left:20px}
+  .note li{margin:3px 0}
+  .flag{color:var(--hot);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <h1>Global Clock — design 0.0.D1</h1>
+  <p>The Clocks tab from Kalam becomes its own app. Cards, sort, grouping, weather and Sun/Moon rows are carried over unchanged; only the frame around them (top bar, Settings, About Me, sheets) is new. Name and accent colour are proposals — see questions 1 and 2 in the chat.</p>
+</header>
+<div class="legend">
+  <span><span class="sw" style="background:var(--accent)"></span><b>Accent</b> #5B21B6 (proposed)</span>
+  <span><span class="sw" style="background:var(--clear)"></span><b>25% bottom clearance</b> kept empty on every sheet</span>
+  <span><span class="flag">⚑</span> behaviour differs from Kalam</span>
+</div>
+
+<div class="frames">
+
+<figure>
+  <div class="phone">
+    <div class="status"><span>14:32</span><span>▲ ▮▮▮ 82%</span></div>
+    <div class="bar"><span>Global Clock</span><span class="ic">⚙</span></div>
+    <div class="body">
+      <div class="chips"><span class="chip">Sort: Time ↓ ▾</span><span class="chip">Group: Continent ▾</span></div>
+      <div class="ghead">▾▾ Asia (2)</div>
+      <div class="card">
+        <div class="row"><span class="t">▾</span><span class="name" style="font-size:13.5px">Pune</span><span class="temp">27°</span><span class="sub" style="font-style:italic;color:#C98F7A">02/Dec/26 1410 hrs</span><span class="sp"></span><span>✏️</span><span>🗑</span></div>
+        <div class="sub">Maharashtra · India · Asia/Kolkata</div>
+        <div class="row" style="align-items:flex-end;margin-top:2px"><span class="big">14:32</span><span class="sub">Wed, 02 Dec · UTC+5:30</span></div>
+        <div class="grid">
+          <div><span>Humidity</span><b>41%</b></div><div><span>Wind</span><b>9 km/h</b></div>
+          <div><span>Precipitation</span><b>0.0 mm</b></div><div><span>Air quality</span><b class="pill">AQI 46 · Good</b></div>
+        </div>
+        <table>
+          <tr><th></th><th>Rise</th><th>Set</th><th>Duration</th></tr>
+          <tr><td><b>Sun</b></td><td>06:52</td><td>17:58</td><td><b>11h 06m</b></td></tr>
+          <tr class="z"><td><b>Moon</b></td><td>13:41</td><td>01:17</td><td><b>11h 36m</b></td></tr>
+        </table>
+      </div>
+      <div class="card"><div class="row"><span class="t">▸</span><span class="name">Tokyo</span><span class="temp">11°</span><span class="t">1802 hrs</span><span class="sp sub seg">☀ 0633–1628</span><span>9h 55m</span></div></div>
+      <div class="ghead">▾ Europe (1)</div>
+      <div class="card"><div class="row"><span class="t">▸</span><span class="name">London</span><span class="temp">7°</span><span class="t">0902 hrs</span><span class="sp sub seg">☀ 0745–1553</span><span>8h 08m</span></div></div>
+      <div class="btn">＋ Add clock</div>
+      <div class="count">3 of 100 clocks</div>
+    </div>
+  </div>
+  <figcaption><b>1 · Home — the clocks list</b>Same cards as Kalam's Clocks tab: tap a card to expand or collapse, tap a group header to cycle its stage, pull down to refresh weather. New: the app's own top bar with the ⚙ Settings entry.</figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <div class="status"><span>14:33</span><span>▲ ▮▮▮ 82%</span></div>
+    <div class="bar"><span>Global Clock</span><span class="ic">⚙</span></div>
+    <div class="body"><div class="chips"><span class="chip">Sort: Time ↓ ▾</span><span class="chip">Group: Continent ▾</span></div><div class="ghead">▾▾ Asia (2)</div></div>
+    <div class="scrim"></div>
+    <div class="sheet" style="height:70%">
+      <div class="in2" style="flex:1">
+        <div class="grab"></div>
+        <div style="font-weight:700;font-size:15px;margin-bottom:8px">Add clock</div>
+        <div class="row"><div class="field sp">Lisbon</div><span style="color:var(--accent);font-weight:600">Search</span></div>
+        <div class="res"><b>Lisbon · Lisboa · Portugal</b><div class="sub">38.7078, -9.1366</div></div>
+        <div class="res dup"><b>Lisbon · Ohio · United States — added ✓</b><div class="sub">40.7720, -80.7681</div></div>
+        <div class="sub" style="margin-top:6px">Determining timezone…</div>
+        <div class="two"><div class="btn">Cancel</div></div>
+      </div>
+      <div class="clearance" style="height:165px">25% of screen height stays clear<br>(shrinks to 24 dp while the keyboard is open)</div>
+    </div>
+  </div>
+  <figcaption><b>2 · Add clock — bottom sheet</b>Search any place, tap a result, the timezone is looked up once and the clock is added. <span class="flag">⚑</span> In Kalam this is a centred dialog and also lists Kalam's "Saved" places; here it is a sheet with the standard clearance, and the Saved list is gone because saved places stay in Kalam. Rename and Remove use the same sheet style.</figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <div class="status"><span>09:05</span><span>▲ ▮▮▮ 96%</span></div>
+    <div class="bar"><span>Global Clock</span><span class="ic">⚙</span></div>
+    <div class="body">
+      <div class="empty">
+        <div style="font-weight:700;font-size:14px">No clocks yet.</div>
+        <div class="sub" style="margin:4px 0 12px">Add a city to see its time, weather and today's Sun &amp; Moon.</div>
+        <div class="btn fill">＋ Add clock</div>
+        <div class="btn">Restore clocks from a backup file</div>
+        <div class="sub" style="margin-top:10px">Moving from Kalam? In Kalam open Settings → Clock backup → Back up clocks, then choose that file here. Order, aliases, sort and grouping come across.</div>
+      </div>
+      <div class="count">0 of 100 clocks</div>
+    </div>
+  </div>
+  <figcaption><b>3 · First run — bring clocks over from Kalam</b>Android keeps each app's data private, so clocks cannot jump across by themselves. Global Clock reads the backup file Kalam already writes (<code>Kalam_clocks_backup.json</code>) and asks for confirmation with the clock count before replacing anything.</figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <div class="status"><span>14:35</span><span>▲ ▮▮▮ 82%</span></div>
+    <div class="bar"><span>← Settings</span><span></span></div>
+    <div class="body">
+      <div class="acc"><span>Display <small>· font sizes</small></span><span>▸</span></div>
+      <div class="acc"><span>Sun &amp; Moon <small>· rise/set convention</small></span><span>▸</span></div>
+      <div class="acc open">
+        <div class="hd"><span>Clock backup</span><span>▾</span></div>
+        <div class="cnt">
+          <div class="two" style="margin-top:0"><div class="btn">Back up clocks</div><div class="btn">Restore clocks</div></div>
+          <div class="sub" style="margin-top:6px">Saves <code>GlobalClock_clocks_backup.json</code>. Restore also accepts a Kalam clock backup.</div>
+        </div>
+      </div>
+      <div class="acc"><span>App updates <small>· daily check, beta optional</small></span><span>▸</span></div>
+      <div class="acc"><span>Logs</span><span>▸</span></div>
+      <div class="about">
+        <div class="strip">About Me</div>
+        <div class="pad">
+          <div class="row"><div class="av">KB</div><div class="sp"><b>Krishna Dipayan Bhunia</b><div class="sub">Developer</div></div><div class="soc">in</div><div class="soc">f</div></div>
+          <div class="kchips"><span>Suggestion</span><span class="on">Feedback</span><span>Bug</span><span>Error</span><span class="on">✉ Send</span></div>
+          <div class="sub" style="margin-top:5px">✉ opens your mail app · kri.subsc@gmail.com</div>
+          <div class="foot">Global Clock · 1.0.0<br>Released on 05-Dec-2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption><b>4 · Settings — accordion + About Me</b>Five named groups, all collapsed when Settings opens, one open at a time (Clock backup shown open). About Me is last, always expanded, in the ultra-compact-B layout with the two-line footer read from the build. The release date shown is a placeholder.</figcaption>
+</figure>
+
+</div>
+
+<div class="note">
+  <h2>What changes and what stays the same</h2>
+  <ol>
+    <li>Unchanged from Kalam: card layout, compact row, weather grid, AQI band colours, Sun/Moon table, sort modes (Added, Name, Time, Country, Temperature, Air quality, Humidity), six grouping modes, four-stage group headers, 100-clock limit, 30-minute weather refresh gate.</li>
+    <li><span class="flag">⚑</span> Add / Rename / Remove become bottom sheets with 25% clearance (Kalam uses centred dialogs).</li>
+    <li><span class="flag">⚑</span> The "Saved" places list in Add clock is dropped — saved places belong to Kalam.</li>
+    <li><span class="flag">⚑</span> "Sun &amp; Moon" gets its own setting; in Kalam the clocks borrowed the alarm convention setting.</li>
+    <li>New for this app: top bar, Settings page with five groups, About Me, first-run restore prompt.</li>
+  </ol>
+</div>
+</body>
+</html>
