@@ -10,7 +10,7 @@ import org.junit.Test
 class SettingsCodecTest {
     private val full = Settings(fontDisplay = 24, fontHeader = 18, fontSub = 15, fontData = 14,
         sunConvention = Convention.OBSERVATIONAL, clockSort = "AQI", clockGroup = "CONTINENT_COUNTRY",
-        groupStages = "Asia\u00022\u0001Asia\u0003India\u00021", sortDir = "1")
+        groupStages = "Asia\u00022\u0001Asia\u0003India\u00021", sortDir = "1", sunOnCollapsed = true)
 
     @Test fun roundTripKeepsEveryField() = assertEquals(full, SettingsCodec.decode(SettingsCodec.encode(full)))
 
@@ -50,4 +50,25 @@ class SettingsCodecTest {
 
     @Test fun defaultLadderIsValid() = assertTrue(SettingsCodec.validLadder(
         listOf(Ladder.DEFAULT.display, Ladder.DEFAULT.header, Ladder.DEFAULT.sub, Ladder.DEFAULT.data)))
+
+    // Design 1.0.0.D1 — sun times on collapsed cards are hidden unless switched on
+    @Test fun sunOnCollapsedIsOffByDefault() = assertFalse(Settings().sunOnCollapsed)
+
+    @Test fun settingsSavedBy100WithoutTheFieldDecodeAsOff() {
+        val old = SettingsCodec.encode(full).split("\u001F").filterNot { it.startsWith("sunOnCollapsed") }.joinToString("\u001F")
+        val d = SettingsCodec.decode(old)
+        assertFalse(d.sunOnCollapsed)
+        assertEquals("AQI", d.clockSort)
+    }
+
+    @Test fun sunOnCollapsedRoundTripsBothWays() {
+        assertTrue(SettingsCodec.decode(SettingsCodec.encode(Settings(sunOnCollapsed = true))).sunOnCollapsed)
+        assertFalse(SettingsCodec.decode(SettingsCodec.encode(Settings(sunOnCollapsed = false))).sunOnCollapsed)
+    }
+
+    @Test fun aDamagedSunOnCollapsedValueFallsBackToOff() {
+        val raw = SettingsCodec.encode(full).replace("sunOnCollapsed\u001D1", "sunOnCollapsed\u001Dmaybe")
+        assertFalse(SettingsCodec.decode(raw).sunOnCollapsed)
+        assertEquals(Convention.OBSERVATIONAL, SettingsCodec.decode(raw).sunConvention)
+    }
 }

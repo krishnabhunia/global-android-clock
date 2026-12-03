@@ -29,3 +29,14 @@ Needs the signed APK from the merge of GC2 (signing prerequisite P1 in BACKLOG).
 | 18 | App updates: Check GitHub | Reports "up to date" against the published 1.0.0 release |
 | 19 | Next release installs over 1.0.0 | Update prompt; clocks and settings kept (same signing key) |
 | 20 | Dark mode | Text readable; top bar violet |
+
+## D-GC4 (collapsed cards, design 1.0.0.D1)
+
+| SrNo. | Check | Pass when |
+| --- | --- | --- |
+| 1 | Install over 1.0.0 by hand | Installs as an update; clocks, order and settings kept |
+| 2 | Collapsed cards | Name, temperature and time only; no ☀ times or daylight hours; temperature and time aligned on the right down the list |
+| 3 | Long city name with the largest text size | Name shortens with "…"; temperature and time stay fully visible |
+| 4 | Tap a card | Expanded card unchanged: Sun row shows rise, set and daylight hours; Moon row, weather and AQI present |
+| 5 | ⟳ Settings → Display → switch On | Collapsed cards show the 1.0.0 row again; persists after restart |
+| 6 | App updates → Check GitHub (on this release) | Reports "up to date"; the next release is found automatically |

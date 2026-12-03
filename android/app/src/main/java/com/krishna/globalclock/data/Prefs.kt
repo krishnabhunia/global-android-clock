@@ -25,7 +25,9 @@ data class Settings(
     val clockSort: String = "ADDED",     // ADDED|NAME|TIME|COUNTRY|TEMP|AQI|HUM
     val clockGroup: String = "NONE",     // NONE|COUNTRY|CONTINENT|COUNTRY_STATE|CONTINENT_COUNTRY|CONTINENT_COUNTRY_STATE
     val groupStages: String = "",        // path\u0002pos pairs joined by \u0001
-    val sortDir: String = "0"            // "0" natural, "1" reversed
+    val sortDir: String = "0",           // "0" natural, "1" reversed
+    /** Design 1.0.0.D1: collapsed cards show sunrise–sunset and daylight hours only when On. */
+    val sunOnCollapsed: Boolean = false
 )
 
 /** Per-clock weather snapshot; hum/wind/precip/aqi are optional. */
@@ -56,7 +58,8 @@ object SettingsCodec {
         "sunConvention" to s.sunConvention.name,
         "clockSort" to s.clockSort, "clockGroup" to s.clockGroup,
         "groupStages" to s.groupStages.replace(FS, " ").replace(GS, " "),
-        "sortDir" to s.sortDir
+        "sortDir" to s.sortDir,
+        "sunOnCollapsed" to (if (s.sunOnCollapsed) "1" else "0")
     ).joinToString(FS) { (k, v) -> "$k$GS$v" }
 
     fun decode(raw: String?): Settings {
@@ -78,7 +81,8 @@ object SettingsCodec {
             m["clockSort"]?.takeIf { it in SORTS } ?: d.clockSort,
             m["clockGroup"]?.takeIf { it in GROUPS } ?: d.clockGroup,
             m["groupStages"] ?: d.groupStages,
-            m["sortDir"]?.takeIf { it == "0" || it == "1" } ?: d.sortDir)
+            m["sortDir"]?.takeIf { it == "0" || it == "1" } ?: d.sortDir,
+            when (m["sunOnCollapsed"]) { "1" -> true; "0" -> false; else -> d.sunOnCollapsed })
     }
 
     fun validLadder(v: List<Int>): Boolean =

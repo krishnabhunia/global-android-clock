@@ -16,7 +16,7 @@ do not clash, and there is one key to keep safe.
 | SrNo. | Step |
 | --- | --- |
 | 1 | On the Windows PC that holds the Kalam key (`%LOCALAPPDATA%/KalamSigning`), open PowerShell in the **Kalam** repository folder |
-| 2 | Run `tools\configure_android_signing.ps1 -Repository krishnabhunia/global-android-clock -GitHubLogin krishnabhunia` |
+| 2 | Run `tools\configure_android_signing.ps1 -Repository krishnabhunia/global-android-clock-temperature -GitHubLogin krishnabhunia` |
 | 3 | It creates the `android-signing` environment in this repository, uploads the four secrets and sets the `ANDROID_SIGNING_CERT_SHA256` variable. It prints no passwords |
 | 4 | In GitHub → Settings → Environments → `android-signing`, add yourself under **Required reviewers** |
 

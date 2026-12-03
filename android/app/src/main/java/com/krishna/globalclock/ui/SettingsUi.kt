@@ -48,7 +48,7 @@ fun SettingsScreen(s: Settings, f: Fonts, onBack: () -> Unit) {
     BackHandler { onBack() }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp, 10.dp, 12.dp, 24.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        GroupBox("Display", f, openGroup == "Display", { toggle("Display") }, subtitle = "font sizes") {
+        GroupBox("Display", f, openGroup == "Display", { toggle("Display") }, subtitle = "font sizes, collapsed cards") {
             val cur = Ladder.L(s.fontDisplay, s.fontHeader, s.fontSub, s.fontData)
             val names = listOf("Display" to "big clock time", "Header" to "titles", "Sub-header" to "city names, group headers",
                 "Data" to "rows, cells, notes")
@@ -76,6 +76,11 @@ fun SettingsScreen(s: Settings, f: Fonts, onBack: () -> Unit) {
                 }
             }
             cascadeNote?.let { Text(it, fontSize = f.data, color = Palette.yellow) }
+            RowToggle("Sunrise & sunset on collapsed cards", s.sunOnCollapsed, f) { on ->
+                save("sun on collapsed") { it.copy(sunOnCollapsed = on) } }
+            Text(if (s.sunOnCollapsed) "On: collapsed cards also show sunrise\u2013sunset and daylight hours."
+                 else "Off: collapsed cards show time and temperature only. Expand a card to see the Sun & Moon table.",
+                fontSize = f.data, color = MaterialTheme.colorScheme.onSurfaceVariant)
             TextButton(onClick = { cascadeNote = null; save("font reset") { it.copy(fontDisplay = Ladder.DEFAULT.display,
                 fontHeader = Ladder.DEFAULT.header, fontSub = Ladder.DEFAULT.sub, fontData = Ladder.DEFAULT.data) } }) {
                 Text("Reset text sizes", fontSize = f.data)

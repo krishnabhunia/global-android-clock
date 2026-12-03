@@ -1,5 +1,13 @@
 # Changelog
 
+## Next — collapsed cards (GC4, design 1.0.0.D1)
+
+- Collapsed cards show the name, temperature and time only; temperature and time line up on the right.
+- Sunrise–sunset and daylight hours are hidden on collapsed cards, not removed: expanded cards are
+  unchanged, and Settings → Display → "Sunrise & sunset on collapsed cards" brings them back.
+- The update check uses the renamed repository `global-android-clock-temperature`.
+  ⚑ 1.0.0 cannot find this release by itself; install it once by hand.
+
 ## 1.0.0 — Global Clock (GC2, unreleased until merged)
 
 - The Clocks tab from Kalam as its own app: cards, compact rows, sort (Added, Name, Time, Country,
