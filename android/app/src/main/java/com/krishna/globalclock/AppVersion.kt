@@ -5,7 +5,7 @@ package com.krishna.globalclock
  *  with the Gradle versionName. */
 object AppVersion {
     const val NAME = "1.0.0"
-    const val RELEASE_DATE = "02-Dec-2026"
+    const val RELEASE_DATE = "03-Dec-2026"
     const val APP_NAME = "Global Clock"
     const val CONTACT = "kri.subsc@gmail.com"
     /** Contact for API providers' abuse desks (Open-Meteo, Nominatim ask for one). */
