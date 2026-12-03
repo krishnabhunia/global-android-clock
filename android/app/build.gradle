@@ -6,7 +6,7 @@ android {
         applicationId "com.krishna.globalclock"
         minSdk 26; targetSdk 34
         // Rewritten by tools/ci_version.py on every CI build; never edit by hand for a release.
-        versionCode 1; versionName "1.0.0"
+        versionCode 1801; versionName "1.1.0"
     }
     buildFeatures { compose true; buildConfig true }
     composeOptions { kotlinCompilerExtensionVersion '1.5.14' }
