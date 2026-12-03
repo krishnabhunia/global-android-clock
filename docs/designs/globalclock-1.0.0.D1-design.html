@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Clock 1.0.0.D1 — collapsed cards show time and temperature only</title>
+<style>
+  :root{--accent:#5B21B6;--ink:#1B1B1F;--mute:#5F6068;--line:#D5D6DC;--paper:#fff;--page:#F3F3F6;
+    --band:#E9EEF9;--band-ink:#123472;--hot:#993C1D;--good-bg:#E1F5EE;--good:#0F6E56;--gone:#FBE3DD;--gone-ink:#993C1D;--new:#E1F5EE}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:22px 28px 6px}
+  h1{margin:0;font-size:22px}
+  header p{margin:6px 0 0;color:var(--mute);max-width:900px}
+  .frames{display:flex;flex-wrap:wrap;gap:30px 26px;padding:22px 28px 30px;align-items:flex-start}
+  figure{margin:0;width:312px}
+  figcaption{margin-top:10px;font-size:13px;color:var(--mute)}
+  figcaption b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+  .phone{width:312px;height:620px;border:6px solid #23232A;border-radius:30px;background:var(--paper);overflow:hidden;display:flex;flex-direction:column}
+  .status{height:22px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:11px;color:var(--mute)}
+  .bar{height:46px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:var(--accent);color:#fff;font-weight:600;font-size:16px}
+  .body{flex:1;overflow:hidden;padding:10px 12px;font-size:12.5px}
+  .chips{display:flex;gap:7px;margin-bottom:8px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;white-space:nowrap}
+  .ghead{background:var(--band);color:var(--band-ink);font-weight:700;border-radius:9px;padding:5px 10px;margin:5px 0 4px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:9px 9px;margin:5px 0}
+  .row{display:flex;align-items:center;gap:6px}
+  .row>span{white-space:nowrap}
+  .sp{flex:1}
+  .name{font-weight:700}
+  .temp{color:var(--hot);font-weight:700}
+  .t{color:var(--accent);font-weight:600}
+  .sun{font-size:11px}
+  .before-row{font-size:11px;gap:4px}
+  .strike{background:var(--gone);color:var(--gone-ink);text-decoration:line-through;border-radius:4px;padding:0 3px}
+  .big{font-size:24px;font-weight:700;color:var(--accent);line-height:1.1}
+  .sub{color:var(--mute);font-size:11.5px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin:6px 0}
+  .grid span{display:block;color:var(--mute);font-size:11px}
+  .pill{display:inline-block;background:var(--good-bg);color:var(--good);border-radius:999px;padding:0 8px;font-weight:600}
+  table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px;text-align:center}
+  th{background:var(--band);color:var(--band-ink);font-weight:600;padding:4px 2px}
+  td{padding:4px 2px;border-top:1px solid var(--line)}
+  tr.z td{background:#0000000A}
+  .tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 8px;margin-bottom:6px}
+  .tag.before{background:var(--gone);color:var(--gone-ink)}
+  .tag.after{background:var(--new);color:var(--good)}
+  .tag.same{background:var(--band);color:var(--band-ink)}
+  .acc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;display:flex;justify-content:space-between;font-weight:600}
+  .acc small{font-weight:400;color:var(--mute)}
+  .acc.open{display:block}
+  .acc.open .hd{display:flex;justify-content:space-between}
+  .set{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:400;font-size:12px}
+  .sw{width:34px;height:18px;border-radius:999px;background:#C9C9D1;position:relative;flex:none}
+  .sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+  .hl{outline:2px dashed var(--good);outline-offset:3px;border-radius:8px}
+  .note{margin:0 28px 30px;padding:12px 16px;background:var(--paper);border:1px solid var(--line);border-radius:12px;max-width:1300px}
+  .note h2{margin:0 0 6px;font-size:15px}
+  .note ol{margin:0;padding-left:20px}
+  .note li{margin:3px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Global Clock — design 1.0.0.D1: collapsed cards show time and temperature only</h1>
+  <p>Repository <b>krishnabhunia/global-android-clock-temperature</b>. Collapsed cards stop showing sunrise–sunset and daylight hours. The data is hidden, not removed: tapping a card expands it exactly as today, with the full Sun &amp; Moon table.</p>
+</header>
+
+<div class="frames">
+
+<figure>
+  <div class="phone">
+    <div class="status"><span>23:40</span><span>▲ ▮▮▮ 76%</span></div>
+    <div class="bar"><span>Global Clock</span><span>⚙</span></div>
+    <div class="body">
+      <span class="tag before">BEFORE · 1.0.0</span>
+      <div class="chips"><span class="chip">Sort: Time ↓ ▾</span><span class="chip">Group: Continent ▾</span></div>
+      <div class="ghead">▾ Asia (3)</div>
+      <div class="card"><div class="row before-row"><span class="t">▸</span><span class="name">Pune</span><span class="temp">21°</span><span class="t">2340 hrs</span><span class="sp sun"><span class="strike">☀ 0652–1758</span></span><span class="strike">11h 06m</span></div></div>
+      <div class="card"><div class="row before-row"><span class="t">▸</span><span class="name">Tokyo</span><span class="temp">8°</span><span class="t">0310 hrs</span><span class="sp sun"><span class="strike">☀ 0633–1628</span></span><span class="strike">9h 55m</span></div></div>
+      <div class="card"><div class="row before-row"><span class="t">▸</span><span class="name">Dubai</span><span class="temp">23°</span><span class="t">2210 hrs</span><span class="sp sun"><span class="strike">☀ 0646–1729</span></span><span class="strike">10h 43m</span></div></div>
+      <div class="ghead">▾ Europe (1)</div>
+      <div class="card"><div class="row before-row"><span class="t">▸</span><span class="name">London</span><span class="temp">5°</span><span class="t">1810 hrs</span><span class="sp sun"><span class="strike">☀ 0745–1553</span></span><span class="strike">8h 08m</span></div></div>
+    </div>
+  </div>
+  <figcaption><b>1 · Today's collapsed cards</b>The parts struck through in red (sunrise–sunset and daylight hours) are what stops showing on collapsed cards.</figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <div class="status"><span>23:40</span><span>▲ ▮▮▮ 76%</span></div>
+    <div class="bar"><span>Global Clock</span><span>⚙</span></div>
+    <div class="body">
+      <span class="tag after">AFTER · next release</span>
+      <div class="chips"><span class="chip">Sort: Time ↓ ▾</span><span class="chip">Group: Continent ▾</span></div>
+      <div class="ghead">▾ Asia (3)</div>
+      <div class="card"><div class="row"><span class="t">▸</span><span class="name">Pune</span><span class="sp"></span><span class="temp">21°</span><span class="t">2340 hrs</span></div></div>
+      <div class="card"><div class="row"><span class="t">▸</span><span class="name">Tokyo</span><span class="sp"></span><span class="temp">8°</span><span class="t">0310 hrs</span></div></div>
+      <div class="card"><div class="row"><span class="t">▸</span><span class="name">Dubai</span><span class="sp"></span><span class="temp">23°</span><span class="t">2210 hrs</span></div></div>
+      <div class="ghead">▾ Europe (1)</div>
+      <div class="card"><div class="row"><span class="t">▸</span><span class="name">London</span><span class="sp"></span><span class="temp">5°</span><span class="t">1810 hrs</span></div></div>
+    </div>
+  </div>
+  <figcaption><b>2 · Collapsed cards after the change</b>Each collapsed card shows only the name, temperature and time. Temperature and time sit together on the right so they line up down the list (question 2). Temperature stays red when fresh and turns grey after 60 minutes, as today.</figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <div class="status"><span>23:41</span><span>▲ ▮▮▮ 76%</span></div>
+    <div class="bar"><span>Global Clock</span><span>⚙</span></div>
+    <div class="body">
+      <span class="tag same">UNCHANGED · expanded card</span>
+      <div class="ghead">▾ Asia (3)</div>
+      <div class="card">
+        <div class="row"><span class="t">▾</span><span class="name" style="font-size:13.5px">Pune</span><span class="temp">21°</span><span class="sub" style="font-style:italic;color:#C98F7A">03/Dec/26 2310 hrs</span><span class="sp"></span><span>✏️</span><span>🗑</span></div>
+        <div class="sub">Maharashtra · India · Asia/Kolkata</div>
+        <div class="row" style="align-items:flex-end;margin-top:2px"><span class="big">23:41</span><span class="sub">Thu, 03 Dec · UTC+5:30</span></div>
+        <div class="grid">
+          <div><span>Humidity</span><b>58%</b></div><div><span>Wind</span><b>6 km/h</b></div>
+          <div><span>Precipitation</span><b>0.0 mm</b></div><div><span>Air quality</span><b class="pill">AQI 52 · Moderate</b></div>
+        </div>
+        <table>
+          <tr><th></th><th>Rise</th><th>Set</th><th>Duration</th></tr>
+          <tr><td><b>Sun</b></td><td>06:52</td><td>17:58</td><td><b>11h 06m</b></td></tr>
+          <tr class="z"><td><b>Moon</b></td><td>14:30</td><td>02:05</td><td><b>11h 35m</b></td></tr>
+        </table>
+      </div>
+      <div class="card"><div class="row"><span class="t">▸</span><span class="name">Tokyo</span><span class="sp"></span><span class="temp">8°</span><span class="t">0310 hrs</span></div></div>
+      <div class="card"><div class="row"><span class="t">▸</span><span class="name">Dubai</span><span class="sp"></span><span class="temp">23°</span><span class="t">2210 hrs</span></div></div>
+    </div>
+  </div>
+  <figcaption><b>3 · Tap to expand: nothing changes</b>The expanded card still shows sunrise, sunset and daylight hours in the Sun row of the table, plus the Moon row, weather and AQI, exactly as in 1.0.0.</figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <div class="status"><span>23:42</span><span>▲ ▮▮▮ 76%</span></div>
+    <div class="bar"><span>← Settings</span><span></span></div>
+    <div class="body">
+      <span class="tag after">NEW · only if question 1 = (a)</span>
+      <div class="acc open">
+        <div class="hd"><span>Display</span><span>▾</span></div>
+        <div class="set"><span>Big clock time</span><span>− 30 +</span></div>
+        <div class="set"><span>Titles</span><span>− 18 +</span></div>
+        <div class="set"><span>City names, group headers</span><span>− 15 +</span></div>
+        <div class="set"><span>Rows, cells, notes</span><span>− 13 +</span></div>
+        <div class="set hl"><span>Sunrise &amp; sunset on collapsed cards<br><small style="color:var(--mute)">Off: time and temperature only</small></span><span class="sw"></span></div>
+      </div>
+      <div class="acc"><span>Sun &amp; Moon <small>· rise/set convention</small></span><span>▸</span></div>
+      <div class="acc"><span>Clock backup <small>· save or restore</small></span><span>▸</span></div>
+      <div class="acc"><span>App updates <small>· daily check</small></span><span>▸</span></div>
+      <div class="acc"><span>Logs</span><span>▸</span></div>
+    </div>
+  </div>
+  <figcaption><b>4 · Optional switch to bring them back</b>A switch in Settings → Display, Off by default. Turning it On shows the 1.0.0 collapsed row again. The dashed outline only marks the new item for this design.</figcaption>
+</figure>
+
+</div>
+
+<div class="note">
+  <h2>Behaviour</h2>
+  <ol>
+    <li>Collapsed card: ▸, name, temperature, time. Sunrise–sunset and daylight hours are not shown.</li>
+    <li>Expanded card: unchanged.</li>
+    <li>Sorting, grouping, group headers, pull to refresh, add, rename and remove: unchanged.</li>
+    <li>The sun times are still worked out for the expanded card; the collapsed row simply does not draw them.</li>
+  </ol>
+</div>
+</body>
+</html>

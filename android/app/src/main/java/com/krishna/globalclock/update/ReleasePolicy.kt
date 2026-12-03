@@ -44,7 +44,7 @@ data class GitHubRelease(val version: String, val parsed: ReleaseVersion, val be
                          val url: String, val zipUrl: String, val digest: String, val size: Long)
 
 object ReleasePolicy {
-    const val REPO = "krishnabhunia/global-android-clock"
+    const val REPO = "krishnabhunia/global-android-clock-temperature"   // renamed 3-Dec-2026
     const val MAX_BYTES = 100L * 1024 * 1024
     fun parseReleases(json: String): List<GitHubRelease> {
         val rows = JSONArray(json)

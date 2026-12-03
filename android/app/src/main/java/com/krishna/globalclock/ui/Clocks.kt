@@ -318,7 +318,7 @@ fun ClocksTab(s: com.krishna.globalclock.data.Settings, f: Fonts) {
             }
             if (!c.expanded) {
                 val local = zone?.let { now.withZoneSameInstant(it) }
-                val sky = if (zone != null && local != null)
+                val sky = if (s.sunOnCollapsed && zone != null && local != null)   // only drawn when On
                     remember(local.toLocalDate(), c.tz, s.sunConvention) {
                         clockSky(local.toLocalDate(), c.lat, c.lon, zone, s.sunConvention)
                     } else null
@@ -329,7 +329,11 @@ fun ClocksTab(s: com.krishna.globalclock.data.Settings, f: Fonts) {
                     .padding(12.dp, 10.dp),
                     verticalAlignment = Alignment.CenterVertically) {
                     Text("\u25B8 ", fontSize = f.data, color = MaterialTheme.colorScheme.primary)
-                    Text(c.shown(), fontSize = f.data, fontWeight = FontWeight.Bold)
+                    Text(c.shown(), fontSize = f.data, fontWeight = FontWeight.Bold,
+                        maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        modifier = if (s.sunOnCollapsed) Modifier else Modifier.weight(1f, fill = false))
+                    // Design 1.0.0.D1: without sun times, temperature and time line up on the right edge.
+                    if (!s.sunOnCollapsed) Spacer(Modifier.weight(1f).widthIn(min = 8.dp))
                     temps[Geo.key(c.lat, c.lon)]?.let { tp ->
                         val fresh = now.toInstant().toEpochMilli() / 60000 - tp.epochMin <= 60
                         Spacer(Modifier.width(6.dp))
@@ -340,10 +344,12 @@ fun ClocksTab(s: com.krishna.globalclock.data.Settings, f: Fonts) {
                     Text(local?.format(HHMM)?.plus(" hrs") ?: "\u2014",
                         fontSize = f.data, fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary)
-                    Spacer(Modifier.width(8.dp))
-                    Text(Geo.sunSegment(sky?.sunR?.format(HHMM), sky?.sunS?.format(HHMM)),
-                        fontSize = f.data, modifier = Modifier.weight(1f))
-                    Text(sky?.sunDur?.let { fmtHM(it) } ?: "\u2014", fontSize = f.data)
+                    if (s.sunOnCollapsed) {   // hidden by default, not removed
+                        Spacer(Modifier.width(8.dp))
+                        Text(Geo.sunSegment(sky?.sunR?.format(HHMM), sky?.sunS?.format(HHMM)),
+                            fontSize = f.data, modifier = Modifier.weight(1f))
+                        Text(sky?.sunDur?.let { fmtHM(it) } ?: "\u2014", fontSize = f.data)
+                    }
                 }
                 return@items
             }

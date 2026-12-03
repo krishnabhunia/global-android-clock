@@ -35,6 +35,9 @@ class ReleasePolicyTest {
         assertEquals("1.23.0", ReleasePolicy.newer(releases, "1.22.0", false)?.version)
         assertTrue(ReleasePolicy.parseReleases(json.replace("sha256:", "invalid:")).isEmpty())
         assertTrue(ReleasePolicy.parseReleases(json.replace("https://github.com/", "https://evil.example/")).isEmpty())
+        // Repository renamed 3-Dec-2026: downloads must come from the new name only.
+        assertEquals("krishnabhunia/global-android-clock-temperature", ReleasePolicy.REPO)
+        assertTrue(ReleasePolicy.parseReleases(json.replace("global-android-clock-temperature/", "global-android-clock/")).isEmpty())
         val drafts = org.json.JSONArray(json)
         for (i in 0 until drafts.length()) drafts.getJSONObject(i).put("draft", true)
         assertTrue(ReleasePolicy.parseReleases(drafts.toString()).isEmpty())
