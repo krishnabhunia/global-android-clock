@@ -15,7 +15,7 @@ Kotlin · Jetpack Compose · minSdk 26 · targetSdk 34 · package `com.krishna.g
 | SrNo. | Item | State |
 | --- | --- | --- |
 | 1 | Repository layout, CI, release tools, docs | Done (GC1) |
-| 2 | The app, version 1.0.0 | Queued (GC2) — see [BACKLOG](BACKLOG.md) |
+| 2 | The app, version 1.0.0 | In PR (GC2) — see [BACKLOG](BACKLOG.md) |
 | 3 | Permanent signing key for installable builds | **Waiting on Krishna** — see [signing setup](docs/android-signing.md) |
 
 ## Repository layout
@@ -45,11 +45,22 @@ Versions are `x.y.z` and are allocated by the workflow, never by hand. Everythin
 first release is `1.0.0`. After that the unreleased commits decide: a `feat` commit (or a PR
 titled `Claude : Feature: …`) bumps `y`, a breaking change bumps `x`, anything else bumps `z`.
 
-## Run the tool tests
+## Build and test locally
 
 ```
-python -m unittest discover -s tools -p 'test_*.py'
+echo "sdk.dir=/path/to/android-sdk" > local.properties   # platforms;android-34, build-tools;34.0.0
+python version_gate.py                                    # AppVersion.NAME must equal Gradle versionName
+python -m unittest discover -s tools -p 'test_*.py'       # CI and release tools
+./gradlew :app:testDebugUnitTest                          # app unit tests
+./gradlew :app:assembleRelease                            # unsigned release APK
 ```
+
+## Moving clocks from Kalam
+
+In Kalam open **Settings → Clock backup → Back up clocks** and save the file in Downloads.
+In Global Clock tap **Restore clocks from a backup file** on the first screen (or
+**Settings → Clock backup → Restore clocks**) and choose that file. Names, aliases, order,
+sort and grouping come across; weather refreshes on its own.
 
 ## Privacy
 

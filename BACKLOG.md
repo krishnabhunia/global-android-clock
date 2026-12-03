@@ -33,8 +33,8 @@ Details and the by-hand alternative: `docs/android-signing.md`. Keep this block 
 
 | SrNo. | Id | Item | Status |
 | --- | --- | --- | --- |
-| 1 | GC1 | Repository scaffold, CI, release tools, docs | In PR |
-| 2 | GC2 | Global Clock 1.0.0 — the clock moved from Kalam (design 0.0.D1) | Approved, next |
+| 1 | GC1 | Repository scaffold, CI, release tools, docs | In PR #2 |
+| 2 | GC2 | Global Clock 1.0.0 — the clock moved from Kalam (design 0.0.D1) | In PR (issue #3) |
 | 3 | GC3 | Kalam: remove the Clocks tab and Clock backup section (in `kalam-android-apk`) | Waiting on Krishna's confirmation after GC2 |
 
 ### GC2 — Global Clock 1.0.0
@@ -65,3 +65,20 @@ Three companions:
 
 Not started. Needs Krishna's confirmation that Global Clock is installed and his clocks restored.
 Kalam users keep their clocks by using Kalam's Back up clocks before updating.
+
+### GC2 — what was built and how it was checked (3-Dec-2026)
+
+| SrNo. | Check | Result |
+| --- | --- | --- |
+| 1 | App unit tests (`./gradlew :app:testDebugUnitTest`) | 110 pass, 0 fail |
+| 2 | New tests | Settings codec (round trip, damaged field, bad font ladder), Kalam backup file read and re-save, damaged Kalam file rejected, moon duration, 25% sheet clearance, accordion, About Me mail, duration format |
+| 3 | Negative control | With Kalam-format reading removed, the Kalam-backup test fails as expected |
+| 4 | CI tool tests | 27 pass |
+| 5 | Release APK (`assembleRelease`, `lintVitalRelease`) | Builds; `aapt2` shows `com.krishna.globalclock` 1.0.0, minSdk 26, targetSdk 34, not debuggable |
+| 6 | Real phone | Not run — see DEVICE-CHECKLIST D-1.0.0 |
+
+Notes for Krishna:
+
+- ⚑ Restore, backup, rename and remove messages are bottom sheets too (Kalam used centred dialogs).
+- ⚑ Display settings save as soon as you tap +/−; there is no Save button (Kalam had Save/Discard).
+- A restore file with more than 100 clocks is restored in full; Add clock stays disabled until some are removed.

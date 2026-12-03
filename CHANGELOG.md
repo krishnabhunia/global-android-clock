@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.0 — Global Clock (GC2, unreleased until merged)
+
+- The Clocks tab from Kalam as its own app: cards, compact rows, sort (Added, Name, Time, Country,
+  Temperature, Air quality, Humidity), six grouping modes, four-stage group headers, weather and AQI,
+  Sun/Moon table, pull to refresh, 100-clock limit — behaviour unchanged.
+- ⚑ Add, Rename and Remove are bottom sheets with the 25% bottom clearance; the Saved places list is gone.
+- First run offers to restore clocks from a backup file; restore reads Global Clock and Kalam backups.
+- Settings: Display, Sun & Moon (its own setting, default Geometric), Clock backup, App updates, Logs —
+  one open at a time — and About Me (ultra-compact-B).
+- GitHub update check at start and daily, beta optional, pointed at this repository.
+- Every network call, store write and file pick is guarded and logged; failures never crash the screen.
+
 ## Unreleased — repository scaffold (GC1)
 
 - Folder layout required by the project rules: `docs`, `windows`, `macOS`, `android`, `common`.
