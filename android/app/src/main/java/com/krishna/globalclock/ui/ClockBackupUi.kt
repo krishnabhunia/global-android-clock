@@ -8,6 +8,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.krishna.globalclock.AppVersion
 import com.krishna.globalclock.core.Logger
 import com.krishna.globalclock.data.*
 import kotlinx.coroutines.CancellationException
@@ -42,7 +43,7 @@ fun rememberClockRestore(f: Fonts, onBusy: (Boolean) -> Unit = {}): () -> Unit {
             } catch (t: Exception) {
                 if (t is CancellationException) throw t
                 Logger.e("ClockBackup", "backup read failed", t)
-                message = "This file could not be restored. Choose a Global Clock or Kalam clock backup. Your clocks have not changed."
+                message = "This file could not be restored. Choose a ${AppVersion.APP_NAME} or Kalam clock backup. Your clocks have not changed."
             } finally { setBusy(false) }
         } else Logger.e("ClockBackup", "restore picker cancelled")
     }
@@ -92,7 +93,7 @@ fun ClockBackupControls(f: Fonts, expanded: Boolean, onToggle: () -> Unit) {
                         ?: error("Cannot open backup file")
                     stream.use { it.write(data.toByteArray(Charsets.UTF_8)) }
                 }
-                message = "Clock backup saved. Keep this file in Downloads or another folder outside Global Clock before uninstalling."
+                message = "Clock backup saved. Keep this file in Downloads or another folder outside ${AppVersion.APP_NAME} before uninstalling."
                 Logger.e("ClockBackup", "clock backup saved")
             } catch (t: Exception) {
                 if (t is CancellationException) throw t
