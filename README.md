@@ -1,10 +1,13 @@
-# Global Clock
+# Clock & Temp
+
+The app shown on the phone as **Clock & Temp** (formerly Global Clock). Package `com.krishna.globalclock`
+and download files `GlobalClock_<version>.zip` keep their original names so updates keep working.
 
 World clocks for Android: the time in any place, with today's weather, air quality and
 Sun & Moon rise/set for each one. Sort by name, time, country, temperature, air quality or
 humidity; group by continent, country and state.
 
-Global Clock is the Clocks tab of [Kalam](https://github.com/krishnabhunia/kalam-android-apk),
+Clock & Temp is the Clocks tab of [Kalam](https://github.com/krishnabhunia/kalam-android-apk),
 moved into its own app. The clock code was copied from Kalam at commit
 `66e0f31c205963a8d381c5ebd7679f006d3b6024` (v1.24.2).
 
@@ -58,7 +61,7 @@ python -m unittest discover -s tools -p 'test_*.py'       # CI and release tools
 ## Moving clocks from Kalam
 
 In Kalam open **Settings → Clock backup → Back up clocks** and save the file in Downloads.
-In Global Clock tap **Restore clocks from a backup file** on the first screen (or
+In Clock & Temp tap **Restore clocks from a backup file** on the first screen (or
 **Settings → Clock backup → Restore clocks**) and choose that file. Names, aliases, order,
 sort and grouping come across; weather refreshes on its own.
 

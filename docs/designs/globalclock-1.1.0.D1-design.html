@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Clock 1.1.0.D1 — rename to Clock &amp; Temp</title>
+<style>
+  :root{--accent:#5B21B6;--ink:#1B1B1F;--mute:#5F6068;--line:#D5D6DC;--paper:#fff;--page:#F3F3F6;--good:#0F6E56;--new:#E1F5EE;--band:#E9EEF9;--band-ink:#123472;--accent-soft:#EDE9FE;--accent-ink:#3B1680;--hot:#993C1D}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:22px 28px 6px}
+  h1{margin:0;font-size:22px}
+  header p{margin:6px 0 0;color:var(--mute);max-width:900px}
+  .frames{display:flex;flex-wrap:wrap;gap:30px 26px;padding:22px 28px 30px;align-items:flex-start}
+  figure{margin:0;width:312px}
+  figcaption{margin-top:10px;font-size:13px;color:var(--mute)}
+  figcaption b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+  .phone{width:312px;height:560px;border:6px solid #23232A;border-radius:30px;background:var(--paper);overflow:hidden;display:flex;flex-direction:column}
+  .home{background:linear-gradient(160deg,#C7D2FE,#E9D5FF 55%,#FDE68A)}
+  .status{height:22px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:11px;color:var(--mute)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 6px;padding:26px 12px}
+  .app{display:flex;flex-direction:column;align-items:center;gap:5px}
+  .ic{width:50px;height:50px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#555;box-shadow:0 1px 3px #0003}
+  .ic.ours{background:var(--accent);color:#fff;font-size:13px;line-height:1.05;text-align:center}
+  .lbl{font-size:11px;color:#1B1B1F;text-align:center;width:74px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hl{outline:2px dashed var(--good);outline-offset:4px;border-radius:10px}
+  .bar{height:46px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:var(--accent);color:#fff;font-weight:600;font-size:16px;white-space:nowrap}
+  .body{flex:1;overflow:hidden;padding:10px 12px;font-size:12.5px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:9px 9px;margin:5px 0}
+  .row{display:flex;align-items:center;gap:6px}
+  .sp{flex:1}
+  .ghead{background:var(--band);color:var(--band-ink);font-weight:700;border-radius:9px;padding:5px 10px;margin:5px 0 4px}
+  .temp{color:var(--hot);font-weight:700}
+  .t{color:var(--accent);font-weight:600}
+  .tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 8px;margin-bottom:6px;background:var(--new);color:var(--good)}
+  .about{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:8px}
+  .strip{height:26px;background:var(--accent-soft);color:var(--accent-ink);font-weight:600;font-size:12px;display:flex;align-items:center;padding:0 10px}
+  .pad{padding:8px 10px}
+  .foot{text-align:center;color:var(--mute);font-size:11.5px;margin-top:8px;line-height:1.35}
+  .mail{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px;font-size:12px}
+  .mail .k{color:var(--mute);font-size:11px}
+  .sheet{margin-top:auto;border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px;background:#fff;box-shadow:0 -4px 16px #0002}
+  .btns{display:flex;justify-content:flex-end;gap:18px;margin-top:14px;color:var(--accent);font-weight:600}
+  .note{margin:0 28px 30px;padding:12px 16px;background:var(--paper);border:1px solid var(--line);border-radius:12px;max-width:1300px}
+  .note h2{margin:0 0 6px;font-size:15px}
+  .note ol{margin:0;padding-left:20px}
+  .note li{margin:3px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Global Clock — design 1.1.0.D1: rename the app to "Clock &amp; Temp"</h1>
+  <p>Repository <b>krishnabhunia/global-android-clock-temperature</b>. Only the name people see changes. Package, signing key, download file names and update check stay the same, so 1.1.0 finds this release and updates itself.</p>
+</header>
+
+<div class="frames">
+
+<figure>
+  <div class="phone home">
+    <div class="status"><span>10:50</span><span>▲ ▮▮▮ 81%</span></div>
+    <div class="grid">
+      <div class="app"><div class="ic">✉</div><div class="lbl">Mail</div></div>
+      <div class="app"><div class="ic">◐</div><div class="lbl">Kalam</div></div>
+      <div class="app hl"><div class="ic ours">🕒<br>°C</div><div class="lbl">Clock &amp; Temp</div></div>
+      <div class="app"><div class="ic">☰</div><div class="lbl">Remindly</div></div>
+      <div class="app"><div class="ic">⚙</div><div class="lbl">Settings</div></div>
+      <div class="app"><div class="ic">◎</div><div class="lbl">Camera</div></div>
+      <div class="app"><div class="ic">▶</div><div class="lbl">YouTube</div></div>
+      <div class="app"><div class="ic">✆</div><div class="lbl">Phone</div></div>
+    </div>
+  </div>
+  <figcaption><b>1 · Home screen and app drawer</b>The label under the icon reads "Clock &amp; Temp" in full; at 12 characters it fits under icons on typical launchers. The icon itself is unchanged; the one drawn here is only a stand-in.</figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <div class="status"><span>10:50</span><span>▲ ▮▮▮ 81%</span></div>
+    <div class="bar"><span class="hl" style="outline-color:#fff">Clock &amp; Temp</span><span>⚙</span></div>
+    <div class="body">
+      <span class="tag">NEW · top bar title</span>
+      <div class="ghead">▾ Asia (2)</div>
+      <div class="card"><div class="row"><span class="t">▸</span><b>Pune</b><span class="sp"></span><span class="temp">24°</span><span class="t">1050 hrs</span></div></div>
+      <div class="card"><div class="row"><span class="t">▸</span><b>Tokyo</b><span class="sp"></span><span class="temp">12°</span><span class="t">1420 hrs</span></div></div>
+      <div class="ghead">▾ Europe (1)</div>
+      <div class="card"><div class="row"><span class="t">▸</span><b>London</b><span class="sp"></span><span class="temp">6°</span><span class="t">0520 hrs</span></div></div>
+    </div>
+  </div>
+  <figcaption><b>2 · Inside the app</b>The top bar title changes from "Global Clock" to "Clock &amp; Temp". The rest of the screen is unchanged.</figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <div class="status"><span>10:51</span><span>▲ ▮▮▮ 81%</span></div>
+    <div class="bar"><span>← Settings</span><span></span></div>
+    <div class="body">
+      <span class="tag">NEW · About Me footer and mail</span>
+      <div class="about">
+        <div class="strip">About Me</div>
+        <div class="pad">
+          <div class="row"><b>Krishna Dipayan Bhunia</b></div>
+          <div style="color:var(--mute);font-size:11.5px">Developer</div>
+          <div class="foot hl"><b>Clock &amp; Temp · 1.2.0</b><br>Released on dd-MMM-yyyy</div>
+        </div>
+      </div>
+      <div class="mail">
+        <div class="k">Subject when you tap ✉ Send</div>
+        <div class="hl">[Clock &amp; Temp 1.2.0] Feedback</div>
+        <div class="k" style="margin-top:6px">Body context line</div>
+        <div>App: Clock &amp; Temp</div>
+      </div>
+      <div class="mail">
+        <div class="k">Settings → App updates</div>
+        <div>Checks automatically when <b>Clock &amp; Temp</b> starts. Daily background check…</div>
+      </div>
+    </div>
+  </div>
+  <figcaption><b>3 · About Me, feedback mail and update text</b>Every place that printed "Global Clock" now prints "Clock &amp; Temp". The version number shown here is a placeholder; CI sets the real one.</figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <div class="status"><span>10:52</span><span>▲ ▮▮▮ 81%</span></div>
+    <div class="body" style="display:flex;flex-direction:column;padding:0;background:#0005">
+      <div class="sheet">
+        <div style="display:flex;gap:10px;align-items:center">
+          <div class="ic ours" style="width:38px;height:38px;font-size:10px">🕒<br>°C</div>
+          <b class="hl" style="font-size:15px">Clock &amp; Temp</b>
+        </div>
+        <div style="margin-top:10px;font-size:13px">Do you want to update this app?</div>
+        <div class="btns"><span>Cancel</span><span>Update</span></div>
+      </div>
+    </div>
+  </div>
+  <figcaption><b>4 · Android's update prompt</b>Android shows the new name. Because the package and signing key are the same, it offers <i>Update</i> (not a second app), and your clocks and settings stay.</figcaption>
+</figure>
+
+</div>
+
+<div class="note">
+  <h2>What changes and what stays</h2>
+  <ol>
+    <li>Changes: icon label, top bar, About Me footer, feedback mail subject and body, update-screen text, README title.</li>
+    <li>Stays: package <code>com.krishna.globalclock</code>, signing key, repository, download files <code>GlobalClock_&lt;version&gt;.zip</code> / <code>.apk</code>.</li>
+    <li>Why the file names stay: 1.1.0 looks for a file named <code>GlobalClock_&lt;version&gt;.zip</code>. Renaming it would make 1.1.0 miss the update, the same problem as the repo rename.</li>
+    <li>From 1.1.0 this release arrives through Settings → App updates; no manual install is needed for it.</li>
+  </ol>
+</div>
+</body>
+</html>

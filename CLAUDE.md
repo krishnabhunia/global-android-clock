@@ -1,4 +1,8 @@
-# Global Clock — working agreement (read this first)
+# Clock & Temp (formerly Global Clock) — working agreement (read this first)
+
+App name shown to users: **Clock & Temp** (`AppVersion.APP_NAME` and the manifest label, kept equal
+by `AppNameTest`). Never rename the package or the `GlobalClock_<version>.zip` files: installed
+copies look for exactly those names.
 
 World-clock Android app, moved out of Kalam's Clocks tab on 2-Dec-2026.
 Source of the move: `krishnabhunia/kalam-android-apk` commit `66e0f31c205963a8d381c5ebd7679f006d3b6024` (v1.24.2).

@@ -40,3 +40,14 @@ Needs the signed APK from the merge of GC2 (signing prerequisite P1 in BACKLOG).
 | 4 | Tap a card | Expanded card unchanged: Sun row shows rise, set and daylight hours; Moon row, weather and AQI present |
 | 5 | ⟳ Settings → Display → switch On | Collapsed cards show the 1.0.0 row again; persists after restart |
 | 6 | App updates → Check GitHub (on this release) | Reports "up to date"; the next release is found automatically |
+
+## D-GC5 (renamed to Clock & Temp, design 1.1.0.D1)
+
+| SrNo. | Check | Pass when |
+| --- | --- | --- |
+| 1 | On 1.1.0: Settings → App updates → Check GitHub | Offers this release; Install → Android's prompt says "Clock & Temp" and offers **Update** |
+| 2 | After updating | Clocks, order and settings kept |
+| 3 | Home screen and app drawer | Label reads "Clock & Temp" in full (not cut off) |
+| 4 | Top bar, About Me footer | Show "Clock & Temp" |
+| 5 | About Me → ✉ Send | Subject starts `[Clock & Temp <version>]` |
+| 6 | Android Settings → Apps | Listed as "Clock & Temp" |

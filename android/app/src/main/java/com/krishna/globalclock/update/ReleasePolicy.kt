@@ -1,5 +1,6 @@
 package com.krishna.globalclock.update
 
+import com.krishna.globalclock.AppVersion
 import org.json.JSONArray
 import java.math.BigInteger
 
@@ -81,7 +82,7 @@ object ReleasePolicy {
         require(packageName == expectedPackage) { "This APK belongs to a different app" }
         require(version == expectedVersion && code > installedCode) { "This APK is not a newer installable version" }
         require(signingAccepted(certificates, archiveLineage, installedCertificates)) {
-            "This update uses a different signing key. Your installed app cannot accept it. Keep your clocks backed up; this updater will not uninstall Global Clock."
+            "This update uses a different signing key. Your installed app cannot accept it. Keep your clocks backed up; this updater will not uninstall ${AppVersion.APP_NAME}."
         }
     }
 

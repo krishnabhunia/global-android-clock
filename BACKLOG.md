@@ -35,8 +35,9 @@ Details and the by-hand alternative: `docs/android-signing.md`. Keep this block 
 | --- | --- | --- | --- |
 | 1 | GC1 | Repository scaffold, CI, release tools, docs | Merged (#2) |
 | 2 | GC2 | Global Clock 1.0.0 — the clock moved from Kalam (design 0.0.D1) | Released v1.0.0 (#4) |
-| 3 | GC3 | Kalam: remove the Clocks tab; keep Back up clocks only (in `kalam-android-apk`, design kalam-1.24.2.D1) | In PR (Kalam repo) |
-| 4 | GC4 | Collapsed cards show time and temperature only; switch to show sun times again (design 1.0.0.D1) | In PR |
+| 3 | GC3 | Kalam: remove the Clocks tab; keep Back up clocks only (in `kalam-android-apk`, design kalam-1.24.2.D1) | Released Kalam v1.25.0 |
+| 4 | GC4 | Collapsed cards show time and temperature only; switch to show sun times again (design 1.0.0.D1) | Released v1.1.0 (#7) |
+| 5 | GC5 | Rename the app to "Clock & Temp" everywhere users see it (design 1.1.0.D1) | In PR |
 
 ### GC2 — Global Clock 1.0.0
 
@@ -102,3 +103,16 @@ Notes for Krishna:
 - ⚑ Restore, backup, rename and remove messages are bottom sheets too (Kalam used centred dialogs).
 - ⚑ Display settings save as soon as you tap +/−; there is no Save button (Kalam had Save/Discard).
 - A restore file with more than 100 clocks is restored in full; Add clock stays disabled until some are removed.
+
+### GC5 — rename to "Clock & Temp" (design 1.1.0.D1, approved 4-Dec-2026)
+
+| SrNo. | Decision | Answer |
+| --- | --- | --- |
+| 1 | Name | "Clock & Temp" everywhere users see it: icon label, top bar, About Me, feedback mail, update and backup messages |
+| 2 | Kept | Package `com.krishna.globalclock`, signing key, repository, files `GlobalClock_<version>.zip` / `.apk` (1.1.0 looks for that exact file name) |
+
+| SrNo. | Companion | Done |
+| --- | --- | --- |
+| 1 | Exception handling | No new code paths; messages now read the name from `AppVersion.APP_NAME` |
+| 2 | Logging | Unchanged |
+| 3 | Tests | `AppNameTest`: name, manifest label equals the in-app name, label fits under an icon (≤ 12 characters), no screen overrides the label, update file name unchanged, mail subject. Negative control: old manifest label → test fails |

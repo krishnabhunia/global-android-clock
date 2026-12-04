@@ -1,5 +1,10 @@
 # Changelog
 
+## Next — renamed to Clock & Temp (GC5, design 1.1.0.D1)
+
+- The app is now called **Clock & Temp**: icon label, top bar, About Me, feedback mail and messages.
+- Package, signing key and download file names are unchanged, so 1.1.0 updates to this release by itself.
+
 ## Next — collapsed cards (GC4, design 1.0.0.D1)
 
 - Collapsed cards show the name, temperature and time only; temperature and time line up on the right.
